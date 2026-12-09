@@ -1,7 +1,7 @@
+import { Armchair, ConciergeBell } from 'lucide-react';
 import type { Workspace } from '@/features/workspace/hooks/use-workspace';
 import type { DashboardSnapshot } from '../hooks/use-dashboard-snapshot';
 import { labels } from '@/config/navigation';
-import { DashboardIcon } from './DashboardIcon';
 
 export function DashboardPulse({
   c,
@@ -43,14 +43,16 @@ export function DashboardPulse({
               className={
                 'occupancy-ring' + (percentage === null ? ' is-unknown' : '')
               }
-              style={{
-                background:
-                  percentage === null
-                    ? undefined
-                    : 'conic-gradient(var(--ui-accent) ' +
-                      percentage +
-                      '%, var(--ui-line) 0)',
-              }}
+              style={
+                percentage === null
+                  ? undefined
+                  : {
+                      background:
+                        'conic-gradient(var(--ui-fill-success) ' +
+                        percentage +
+                        '%, var(--ui-subtle) 0)',
+                    }
+              }
               aria-label={
                 percentage === null
                   ? 'Ocupación no disponible'
@@ -83,7 +85,7 @@ export function DashboardPulse({
                   className={'salon-table is-' + table.status}
                   onClick={() => c.navigate('floor', table.id)}
                 >
-                  <DashboardIcon name="occupancy" />
+                  <Armchair aria-hidden="true" />
                   <strong>{table.label}</strong>
                   <span>{labels[table.status] || table.status}</span>
                 </button>
@@ -115,7 +117,7 @@ export function DashboardPulse({
             <h2 id="kitchen-pulse-title">Servicio en marcha</h2>
           </div>
           <span className="kitchen-symbol">
-            <DashboardIcon name="orders" />
+            <ConciergeBell aria-hidden="true" />
           </span>
         </div>
         <div className="kitchen-stages">

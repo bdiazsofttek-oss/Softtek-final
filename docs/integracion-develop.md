@@ -59,3 +59,17 @@ Este trabajo no aplica migraciones a Neon ni a la base local habitual. Las prueb
 - GitHub Actions sobre 32878265: los tres jobs de [CI #38](https://github.com/Kamus-Ac/Softtek-final/actions/runs/48113091118) pasaron, incluidos 368 tests Python con PostgreSQL real, frontends/E2E e imagen Docker con migración y permisos de roles separados. Los commits posteriores de Resumen y las últimas pruebas de aislamiento se comprobaron localmente y generan una nueva ejecución al publicarse.
 
 La propuesta para el develop original está en el [PR #18](https://github.com/Kamus-Ac/Softtek-final/pull/18), desde bdiaz/integration-develop-20261208. La integración en el fork se publica en develop. Los cambios posteriores deben partir de develop y volver a ella mediante su integración comprobada. El trabajo restante del plan de Gestión conserva sus tareas pendientes.
+
+## Sincronización del 2026-12-09
+
+Se incorporan los 25 commits nuevos del original hasta main a6c57462, que incluye develop 9e65a3af. La integración conserva el historial previo del fork e incluye las 32 ramas originales como ancestros. Los nueve conflictos de componentes, estilos y pruebas se concilian con el diseño vigente del original. Este ya había portado integration_0018, las fuentes locales y los paneles de Resumen desde nuestra propuesta anterior.
+
+Las novedades incluyen el rediseño operativo de Gestión, la portada de Zomak System y el acceso en /acceso, el directorio Zomak-Go adaptable y la ocupación compartida entre lista y planos 2D/3D, con próximas reservas. Se copian al fork las seis ramas nuevas: claude/project-thread-i04iy6, claude/project-thread-mcepcs, claude/project-thread-n6y4gs, claude/project-thread-qmzocr, claude/project-thread-xkkyhd y management-ui-refresh. main avanza al original; develop conserva además nuestros commits. feat/PWA-improvement ya contiene todos los commits de su rama original y conserva su avance propio. No se sobrescriben historiales.
+
+La comprobación del directorio en 360 px detectó un desbordamiento horizontal de nueve píxeles: el carrusel extendía su margen 24 px cuando la página solo tenía 15 px de separación. Pública comparte ahora esa separación mediante --public-gutter. Se añaden regresiones del ancho de la página y los carruseles en 360, 520, 600, 768 y 1440 px.
+
+Comprobaciones locales: 44 pruebas Node y 285 pruebas Python correctas; 91 pruebas Python omitidas por condiciones del entorno, principalmente PostgreSQL optativo. Lint de ambas aplicaciones y Ruff correctos. Alembic conserva un único head, integration_0018. La [CI del original a6c57462](https://github.com/Kamus-Ac/Softtek-final/actions/runs/48277992138) pasó backend con PostgreSQL, frontends/E2E e imagen Docker. Esa ejecución precede al ajuste del margen y sus nuevas regresiones.
+
+Después del ajuste pasan las siete pruebas de directorio y landing sobre la simulación compilada. Ambas aplicaciones compilan con comprobación de tipos. El recorrido adicional en Edge verifica portada, acceso, paneles de Resumen y ficha pública en 360 y 1440 px, además de las diez mesas y los planos 2D/3D en escritorio, sin errores de página.
+
+El arranque usa npm.cmd run simulation desde develop, conserva services/data/gestion-simulation.sqlite y publica Gestión en 5184, Pública en 5185 y la API en 3151. No se inicializa ni modifica la base habitual de desarrollo para esta comprobación.
